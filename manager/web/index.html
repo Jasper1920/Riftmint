@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Riftmint · 服务器管理</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script><link rel="stylesheet" href="repo.css"><script src="repo.js" defer></script></head>
+<body><aside>
+<div class="brand"><svg width="40" height="44" viewBox="0 0 40 44"><path fill="#ffda88" d="M20 1 39 11 20 21 1 11Z"/><path fill="#efa949" d="M1 14 18 23V43L1 33Z"/><path fill="#bd762c" d="M39 14 22 23V43L39 33Z"/><path fill="#121721" d="m20 7 8 4-8 4-8-4zM7 23l6 3v6l-6-3z"/></svg><div>Riftmint<small>SERVER MANAGER</small></div></div>
+<nav><small>服务管理</small>
+<button data-tab="home"><i data-i="home"></i>服务器概览</button><button data-tab="console"><i data-i="terminal"></i>实时控制台</button><button data-tab="monitor"><i data-i="pulse"></i>性能监控</button><button data-tab="players"><i data-i="users"></i>在线玩家<span id="count">0</span></button><small class="distTitle">分发管理</small><button data-tab="versions"><i data-i="versions"></i>版本发布</button><button data-tab="library"><i data-i="library"></i>资源库</button></nav>
+<div class="foot"><b><span class="led"></span><span id="connected">连接中</span></b><small>管理器 v0.3.0</small></div></aside>
+<main><header><h1 id="title">服务器概览</h1><div class="top"><i data-i="clock"></i><span id="clock"></span><button title="手动刷新" id="refresh"><i data-i="refresh"></i></button></div></header>
+<section id="hero"><div class="content"><div class="name"><h2>点金造界</h2><span id="state">正在连接</span></div>
+<div class="sub">Minecraft 1.21.1 <em></em> NeoForge 21.1.265 <em></em> Rift 0.39.11</div>
+<div class="actions"><button id="power" disabled>启动服务器</button><button id="restart" disabled><i data-i="refresh"></i>重启</button><button id="copy"><i data-i="copy"></i>复制地址</button></div></div></section>
+<div id="monitorBar"><span>服务端进程 · 每秒采样</span><select id="range"><option value="60">最近 1 分钟</option><option value="300">最近 5 分钟</option><option value="600">最近 10 分钟</option></select></div>
+<section id="cards"></section>
+<div class="lower">
+<section class="box term" id="console"><div class="bar"><h3><i data-i="terminal"></i>实时控制台</h3><div class="tools"><select id="filter" aria-label="日志等级"><option value="">全部日志</option><option>INFO</option><option>WARN</option><option>ERROR</option></select><button title="暂停滚动" id="pause"><i data-i="pause"></i></button><button title="清空当前视图" id="clear"><i data-i="trash"></i></button><button title="展开控制台" id="expand"><i data-i="expand"></i></button></div></div>
+<div id="logs" tabindex="0"></div><form id="command"><strong>›</strong><input autocomplete="off" id="cmd" placeholder="输入服务器指令，按 Enter 发送" maxlength="512"><button title="发送指令" id="send"><i data-i="send"></i></button></form></section>
+<section class="box info" id="info"><div class="bar"><h3><i data-i="server"></i>实例信息</h3></div><div id="facts"></div><button id="list" data-tab="players"><i data-i="users"></i>在线玩家 <b id="people">—</b><span>›</span></button></section>
+</div><section class="box" id="players"><div class="bar"><h3>玩家列表</h3><span id="total"></span></div><div id="roster"></div></section>
+<section id="repo"></section></main><dialog id="confirm"><h2></h2><p></p><div class="actions"><button id="cancel">取消</button><button id="agree">确认</button></div></dialog><div id="toast"></div></body></html>
