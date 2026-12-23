@@ -1,0 +1,14 @@
+*.jar
+*.zip
+*.class
+*.key
+*.log
+*.env*
+**/win-state/
+**/test-state/
+**/classes/
+**/saves/
+**/mods/
+**/libraries/
+**/credentials*
+**/secrets*
